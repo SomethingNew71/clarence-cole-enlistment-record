@@ -1,0 +1,19 @@
+{
+  "worktree": {
+    "setup": [
+      "npm ci",
+      "[ ! -e cole.pdf ] && [ -e /Users/colegentry/Development/clarence-cole-enlistment-record/cole.pdf ] && ln -s /Users/colegentry/Development/clarence-cole-enlistment-record/cole.pdf cole.pdf || true"
+    ]
+  },
+  "scripts": {
+    "dev": {
+      "type": "service",
+      "command": "npx wrangler dev --port 8787",
+      "port": 8787
+    },
+    "verify": {
+      "type": "script",
+      "command": "npm run build:timeline && npm run build:roster && npm run check:data"
+    }
+  }
+}
